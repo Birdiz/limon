@@ -70,7 +70,7 @@ Puis ouvrir http://localhost:5173 (page publique) ou http://localhost:5173/app/ 
 
 ## Mise en ligne
 
-Railway construit et lance le service d'après `railway.json` : `npm run build` (le site dans `dist/`, le serveur dans `dist-server/`), puis `npm start`, avec `/api/sante` pour contrôle. Le serveur sert le site (compressé, `assets/` gardés un an, le reste revalidé) et `/api` sur la même adresse. Three.js est chargé à part, après le calcul et le plan.
+Railway construit et lance le service d'après `railway.json` : `npm run build` (le site dans `dist/`, le serveur dans `dist-server/`), puis `node dist-server/main.js`, avec `/api/sante` pour contrôle. Le serveur sert le site (compressé, `assets/` gardés un an, le reste revalidé) et `/api` sur la même adresse. Three.js est chargé à part, après le calcul et le plan.
 
 À régler dans Railway : un service Postgres dans le même projet, le service web et Postgres dans la région EU West (Amsterdam), et sur le service web les variables `DATABASE_URL` (référence au Postgres) et `BREVO_API_KEY`. Le schéma se crée et se met à jour au démarrage (`server/db.ts`).
 
